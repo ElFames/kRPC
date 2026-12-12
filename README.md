@@ -1,3 +1,10 @@
+# Krpc
+
+**gRPC for Kotlin Multiplatform, on each platform's native stack.** Krpc generates Kotlin code
+from your `.proto` files (messages, enums and service clients) and runs the calls with
+**gRPC-Java (OkHttp)** on Android and JVM and **gRPC-swift** on iOS, all behind one common
+`suspend` / `Flow` API.
+
 ## 📊 Support
 
 ### Platforms
@@ -23,6 +30,17 @@
 - **Type-Safe DSL Headers**: Easily configure default headers with a clean Kotlin DSL.
 - **Client Interceptors**: Add custom interceptors to `GrpcClient` to handle cross-cutting concerns such as auth token refresh, logging, or retry logic.
 
+### ⚠️ Limitations
+- **Client only.** Krpc generates and runs gRPC *clients*; it does not generate server code. Use it
+  against any standard gRPC server (Go, Java, Kotlin, .NET…).
+- **No Web target yet** (JS/Wasm is planned).
+- **iOS setup is manual**: add `gRPC-swift` **1.x** (not 2.x) to the Xcode project yourself, and the
+  generated `IosGrpcTransport.swift` does `import ComposeApp`, so the Kotlin framework must be named
+  `ComposeApp`.
+- **Well-known types**: only `Timestamp`, the wrapper types (`StringValue`, `Int32Value`…), `Any`
+  and `Empty` are mapped to dedicated Kotlin types; the rest are generated as regular messages.
+- **Not published yet**: build and publish to Maven Local (see *How to Use*).
+
 ---
 
 ## 🛠️ How to Use
@@ -36,6 +54,29 @@
 | `es.fames.krpc.ios.bridge` (Gradle plugin) | Generates the Swift transport (`IosGrpcTransport.swift`, gRPC-swift) that `krpc-client` uses on iOS | Running `krpc-client` on iOS |
 
 All of them are versioned together (`krpcVersion` in `gradle.properties`).
+
+### 0. Get the artifacts
+
+> **Not published to Maven Central or the Gradle Plugin Portal yet.** Build them from source and
+> publish them to your local Maven repository:
+
+```bash
+git clone https://github.com/ElFames/krpc-library.git
+cd krpc-library
+./gradlew publishToMavenLocal :krpc-proto-kodegen:publishToMavenLocal :krpc-ios-bridge:publishToMavenLocal
+```
+
+Then add `mavenLocal()` to your project's `settings.gradle.kts`, both for plugins and for
+dependencies:
+
+```kotlin
+pluginManagement {
+    repositories { mavenLocal(); gradlePluginPortal(); google(); mavenCentral() }
+}
+dependencyResolutionManagement {
+    repositories { mavenLocal(); google(); mavenCentral() }
+}
+```
 
 ### 1. Configure Gradle (in your KMP module)
 

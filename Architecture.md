@@ -33,7 +33,7 @@ Instead of generating Java or Swift code directly, `protoc` is configured to out
 ### 3. Kotlin & Swift Code Generation
 Our custom Gradle tasks read the `FileDescriptorSet` and generate the necessary code:
 
--   **`generateProtoKitCode`**: Uses `kotlinpoet` to generate idiomatic Kotlin `data class`es and service clients.
+-   **`generateKotlinClasses`**: Uses `kotlinpoet` to generate idiomatic Kotlin `data class`es and service clients.
 -   **`generateIosGrpcTransport`** (registered by `es.fames.krpc.ios.bridge`, not by kodegen): Generates the Swift bridge necessary to use the native `gRPC-swift` library on iOS.
 
 ---

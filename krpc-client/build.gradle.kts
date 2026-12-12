@@ -35,7 +35,7 @@ publishing {
         pom {
             name.set("Krpc-Client")
             description.set("A Kotlin Multiplatform gRPC runtime client")
-            url.set("https://github.com/ElFames/protokit")
+            url.set("https://github.com/ElFames/krpc-library")
         }
     }
 }

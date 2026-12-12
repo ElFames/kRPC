@@ -16,8 +16,8 @@ group = "es.fames.kotlin"
 version = repoProperties.getProperty("krpcVersion")
 
 gradlePlugin {
-    website.set("https://github.com/ElFames/protokit")
-    vcsUrl.set("https://github.com/ElFames/protokit")
+    website.set("https://github.com/ElFames/krpc-library")
+    vcsUrl.set("https://github.com/ElFames/krpc-library")
 
     plugins {
         create("krpcIosBridge") {
@@ -39,7 +39,7 @@ publishing {
         pom {
             name.set("Krpc-iOS-Bridge")
             description.set("Generate the Swift gRPC transport that krpc-client uses on iOS")
-            url.set("https://github.com/ElFames/protokit")
+            url.set("https://github.com/ElFames/krpc-library")
         }
     }
 }
