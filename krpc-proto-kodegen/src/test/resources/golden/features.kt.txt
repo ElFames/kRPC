@@ -1,0 +1,351 @@
+package test
+
+import es.fames.krpc.client.sdk.GrpcClient
+import es.fames.krpc.client.sdk.responses.StreamResponse
+import es.fames.krpc.client.sdk.responses.UnaryResponse
+import es.fames.krpc.core.io.ProtoReader
+import es.fames.krpc.core.io.ProtoWriter
+import es.fames.krpc.core.models.ProtoEquality
+import es.fames.krpc.core.models.UnknownFields
+import kotlin.Any
+import kotlin.Boolean
+import kotlin.ByteArray
+import kotlin.Int
+import kotlin.Long
+import kotlin.String
+import kotlin.collections.List
+import kotlin.collections.Map
+import kotlin.collections.MutableList
+import kotlin.collections.MutableMap
+
+public data class KChild(
+  public val name: String = "",
+  public val unknownFields: UnknownFields = UnknownFields.EMPTY,
+) {
+  public fun encode(): ByteArray {
+    val writer = ProtoWriter()
+    writer.writeString(1, this.name)
+    writer.writeUnknownFields(this.unknownFields)
+    return writer.toByteArray()
+  }
+
+  public companion object {
+    public fun decode(bytes: ByteArray): KChild = decode(ProtoReader(bytes))
+
+    public fun decode(reader: ProtoReader): KChild {
+      var _name: String = ""
+      val __unknown = UnknownFields.Builder()
+      while (true) {
+        val (__tag, __wire) = reader.readTag() ?: break
+        when (__tag) {
+          1 -> _name = reader.readString()
+          else -> __unknown.add(reader.readUnknownField(__wire))
+        }
+      }
+      return KChild(
+        name = _name,
+        unknownFields = __unknown.build(),
+      )
+    }
+  }
+}
+
+public data class KFeatures(
+  public val choice: Choice? = null,
+  public val count: Int = 0,
+  public val name: String = "",
+  public val child: KChild? = null,
+  public val color: KColor = KColor.COLOR_UNSPECIFIED,
+  public val ids: List<Int> = emptyList(),
+  public val loose: List<Int> = emptyList(),
+  public val children: List<KChild> = emptyList(),
+  public val opt: Int? = null,
+  public val labels: Map<String, KColor> = emptyMap(),
+  public val wrapped: String? = null,
+  public val checksum: Long = 0L,
+  public val unknownFields: UnknownFields = UnknownFields.EMPTY,
+) {
+  public fun encode(): ByteArray {
+    val writer = ProtoWriter()
+    writer.writeString(1, this.name)
+    writer.writeInt32(2, this.count)
+    this.child?.let {
+      writer.writeMessage(3, it.encode())
+    }
+    writer.writeEnum(4, this.color.value)
+    writer.writePacked(5, this.ids, ProtoWriter::writeInt32NoTag)
+    this.loose.forEach { writer.writeInt32(6, it, always = true) }
+    this.children.forEach { writer.writeMessage(7, it.encode()) }
+    this.opt?.let {
+      writer.writeSInt32(8, it, always = true)
+    }
+    (this.choice as? Choice.TextOption)?.let {
+      writer.writeString(9, it.value, always = true)
+    }
+    (this.choice as? Choice.OtherChildOption)?.let {
+      writer.writeMessage(10, it.value.encode())
+    }
+    this.labels.forEach { (key, value) ->
+      val entry = ProtoWriter()
+      entry.writeString(1, key, always = true)
+      entry.writeEnum(2, value.value, always = true)
+      writer.writeMessage(11, entry.toByteArray())
+    }
+    this.wrapped?.let {
+      writer.writeMessage(12, ProtoWriter().apply { writeString(1, it) }.toByteArray())
+    }
+    writer.writeFixed64(13, this.checksum)
+    writer.writeUnknownFields(this.unknownFields)
+    return writer.toByteArray()
+  }
+
+  public sealed interface Choice {
+    public data class TextOption(
+      public val `value`: String,
+    ) : Choice
+
+    public data class OtherChildOption(
+      public val `value`: KChild,
+    ) : Choice
+  }
+
+  public companion object {
+    public fun decode(bytes: ByteArray): KFeatures = decode(ProtoReader(bytes))
+
+    public fun decode(reader: ProtoReader): KFeatures {
+      var _count: Int = 0
+      var _name: String = ""
+      var _child: KChild? = null
+      var _color: KColor = KColor.COLOR_UNSPECIFIED
+      val _ids: MutableList<Int> = mutableListOf()
+      val _loose: MutableList<Int> = mutableListOf()
+      val _children: MutableList<KChild> = mutableListOf()
+      var _opt: Int? = null
+      val _labels: MutableMap<String, KColor> = mutableMapOf()
+      var _wrapped: String? = null
+      var _checksum: Long = 0L
+      var _choice: Choice? = null
+      val __unknown = UnknownFields.Builder()
+      while (true) {
+        val (__tag, __wire) = reader.readTag() ?: break
+        when (__tag) {
+          2 -> _count = reader.readInt32()
+          1 -> _name = reader.readString()
+          3 -> _child = KChild.decode(reader.readObject())
+          4 -> {
+            val __number = reader.readEnum()
+            val __constant = KColor.fromValue(__number)
+            if (__constant != null) _color = __constant else __unknown.addVarint(4, __number.toLong())
+          }
+          5 -> if (__wire == 2) {
+            reader.readPacked { _ids.add(it.readInt32()) }
+          } else {
+            _ids.add(reader.readInt32())
+          }
+          6 -> if (__wire == 2) {
+            reader.readPacked { _loose.add(it.readInt32()) }
+          } else {
+            _loose.add(reader.readInt32())
+          }
+          7 -> _children.add(KChild.decode(reader.readObject()))
+          8 -> _opt = reader.readSInt32()
+          9 -> {
+            _choice = Choice.TextOption(reader.readString())
+          }
+          10 -> {
+            _choice = Choice.OtherChildOption(KChild.decode(reader.readObject()))
+          }
+          11 -> {
+            val __entry = reader.readObject()
+            var __key: String = ""
+            var __value: KColor = KColor.COLOR_UNSPECIFIED
+            while (true) {
+              val (__entryTag, __entryWire) = __entry.readTag() ?: break
+              when (__entryTag) {
+                1 -> __key = __entry.readString()
+                2 -> __value = KColor.fromValue(__entry.readEnum()) ?: KColor.COLOR_UNSPECIFIED
+                else -> __entry.skip(__entryWire)
+              }
+            }
+            _labels[__key] = __value
+          }
+          12 -> _wrapped = reader.readWrapper("", ProtoReader::readString)
+          13 -> _checksum = reader.readFixed64()
+          else -> __unknown.add(reader.readUnknownField(__wire))
+        }
+      }
+      return KFeatures(
+        choice = _choice,
+        count = _count,
+        name = _name,
+        child = _child,
+        color = _color,
+        ids = _ids,
+        loose = _loose,
+        children = _children,
+        opt = _opt,
+        labels = _labels,
+        wrapped = _wrapped,
+        checksum = _checksum,
+        unknownFields = __unknown.build(),
+      )
+    }
+  }
+}
+
+public data class KBlob(
+  public val `data`: ByteArray = byteArrayOf(),
+  public val unknownFields: UnknownFields = UnknownFields.EMPTY,
+) {
+  override fun equals(other: Any?): Boolean {
+    if (this === other) return true
+    if (other !is KBlob) return false
+    return ProtoEquality.equals(this.`data`, other.`data`) &&
+        ProtoEquality.equals(this.unknownFields, other.unknownFields)
+  }
+
+  override fun hashCode(): Int {
+    var result = 0
+    result = 31 * result + ProtoEquality.hashCode(this.`data`)
+    result = 31 * result + ProtoEquality.hashCode(this.unknownFields)
+    return result
+  }
+
+  public fun encode(): ByteArray {
+    val writer = ProtoWriter()
+    writer.writeBytes(1, this.`data`)
+    writer.writeUnknownFields(this.unknownFields)
+    return writer.toByteArray()
+  }
+
+  public companion object {
+    public fun decode(bytes: ByteArray): KBlob = decode(ProtoReader(bytes))
+
+    public fun decode(reader: ProtoReader): KBlob {
+      var _data: ByteArray = byteArrayOf()
+      val __unknown = UnknownFields.Builder()
+      while (true) {
+        val (__tag, __wire) = reader.readTag() ?: break
+        when (__tag) {
+          1 -> _data = reader.readBytes()
+          else -> __unknown.add(reader.readUnknownField(__wire))
+        }
+      }
+      return KBlob(
+        `data` = _data,
+        unknownFields = __unknown.build(),
+      )
+    }
+  }
+}
+
+public data class KClash(
+  public val unknownFields: String = "",
+  public val protoUnknownFields: UnknownFields = UnknownFields.EMPTY,
+) {
+  public fun encode(): ByteArray {
+    val writer = ProtoWriter()
+    writer.writeString(1, this.unknownFields)
+    writer.writeUnknownFields(this.protoUnknownFields)
+    return writer.toByteArray()
+  }
+
+  public companion object {
+    public fun decode(bytes: ByteArray): KClash = decode(ProtoReader(bytes))
+
+    public fun decode(reader: ProtoReader): KClash {
+      var _unknownFields: String = ""
+      val __unknown = UnknownFields.Builder()
+      while (true) {
+        val (__tag, __wire) = reader.readTag() ?: break
+        when (__tag) {
+          1 -> _unknownFields = reader.readString()
+          else -> __unknown.add(reader.readUnknownField(__wire))
+        }
+      }
+      return KClash(
+        unknownFields = _unknownFields,
+        protoUnknownFields = __unknown.build(),
+      )
+    }
+  }
+}
+
+public enum class KColor(
+  public val `value`: Int,
+) {
+  COLOR_UNSPECIFIED(0),
+  GREEN(5),
+  ;
+
+  public companion object {
+    /**
+     * The constant with this number, or null if this version of the `.proto` doesn't define it.
+     */
+    public fun fromValue(`value`: Int): KColor? = when (value) {
+      0 -> COLOR_UNSPECIFIED
+      5 -> GREEN
+      else -> null
+    }
+  }
+}
+
+public interface KFeatureService {
+  public suspend fun `get`(request: KChild, timeoutMillis: Long? = null): UnaryResponse<KFeatures>
+
+  public suspend fun watch(request: KChild, timeoutMillis: Long? = null): StreamResponse<KFeatures>
+}
+
+public class KFeatureServiceImpl(
+  private val client: GrpcClient,
+) : KFeatureService {
+  override suspend fun `get`(request: KChild, timeoutMillis: Long?): UnaryResponse<KFeatures> = client.unary("FeatureService/Get", request, { it.encode() }, { KFeatures.decode(it) }, timeoutMillis)
+
+  override suspend fun watch(request: KChild, timeoutMillis: Long?): StreamResponse<KFeatures> = client.serverStreaming("FeatureService/Watch", request, { it.encode() }, { KFeatures.decode(it) }, timeoutMillis)
+}
+
+package test
+
+import es.fames.krpc.core.io.ProtoReader
+import es.fames.krpc.core.io.ProtoWriter
+import es.fames.krpc.core.models.UnknownFields
+import kotlin.ByteArray
+import kotlin.Int
+import kotlin.collections.List
+import kotlin.collections.MutableList
+
+public data class KLegacy(
+  public val values: List<Int> = emptyList(),
+  public val unknownFields: UnknownFields = UnknownFields.EMPTY,
+) {
+  public fun encode(): ByteArray {
+    val writer = ProtoWriter()
+    this.values.forEach { writer.writeInt32(1, it, always = true) }
+    writer.writeUnknownFields(this.unknownFields)
+    return writer.toByteArray()
+  }
+
+  public companion object {
+    public fun decode(bytes: ByteArray): KLegacy = decode(ProtoReader(bytes))
+
+    public fun decode(reader: ProtoReader): KLegacy {
+      val _values: MutableList<Int> = mutableListOf()
+      val __unknown = UnknownFields.Builder()
+      while (true) {
+        val (__tag, __wire) = reader.readTag() ?: break
+        when (__tag) {
+          1 -> if (__wire == 2) {
+            reader.readPacked { _values.add(it.readInt32()) }
+          } else {
+            _values.add(reader.readInt32())
+          }
+          else -> __unknown.add(reader.readUnknownField(__wire))
+        }
+      }
+      return KLegacy(
+        values = _values,
+        unknownFields = __unknown.build(),
+      )
+    }
+  }
+}

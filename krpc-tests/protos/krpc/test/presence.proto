@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package krpc.test;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "krpc/test/scalars.proto";
+
+message Child {
+  string name = 1;
+  int32 value = 2;
+  Nested nested = 3;
+
+  message Nested {
+    repeated string tags = 1;
+  }
+}
+
+message EmptyMessage {}
+
+// Fields with explicit presence (nullable), oneofs, maps and well-known types.
+message Presence {
+  Child child = 1;
+  optional int32 opt_int = 2;
+  optional string opt_string = 3;
+  optional Color opt_color = 4;
+  optional bytes opt_bytes = 5;
+  google.protobuf.StringValue wrapped_string = 6;
+  google.protobuf.Int32Value wrapped_int = 7;
+  google.protobuf.BytesValue wrapped_bytes = 8;
+  google.protobuf.Timestamp timestamp = 9;
+  google.protobuf.Any any = 10;
+  google.protobuf.Empty empty = 11;
+  EmptyMessage empty_message = 12;
+
+  oneof choice {
+    string text = 20;
+    int32 number = 21;
+    Child child_choice = 22;
+    google.protobuf.Empty nothing = 23;
+    bytes data = 24;
+    Color color_choice = 25;
+  }
+
+  map<string, int32> counts = 30;
+  map<int32, Child> children = 31;
+  map<string, Color> colors = 32;
+  map<string, bytes> blobs = 33;
+  repeated Child child_list = 34;
+  int32 plain_int = 35;
+}
+
+// Names that clash with the generated code's own identifiers.
+message Keywords {
+  string class = 1;
+  int32 reader = 2;
+  int32 writer = 3;
+  string unknownFields = 4;
+  int32 tag = 5;
+  int32 value = 6;
+}

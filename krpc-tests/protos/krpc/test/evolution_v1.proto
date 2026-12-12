@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+// Old version of a schema: the client hasn't been updated yet.
+package krpc.test.v1;
+
+message Profile {
+  string name = 1;
+  int32 age = 2;
+  State state = 3;
+
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    ACTIVE = 1;
+  }
+}

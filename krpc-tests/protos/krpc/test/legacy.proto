@@ -1,0 +1,10 @@
+syntax = "proto2";
+
+package krpc.test;
+
+// proto2 only packs repeated scalars with [packed = true].
+message Legacy {
+  repeated int32 unpacked = 1;
+  repeated int32 packed = 2 [packed = true];
+  optional string label = 3;
+}

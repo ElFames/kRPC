@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package krpc.test;
+
+import "krpc/test/presence.proto";
+
+// Only checks that the generated client compiles on every target.
+service EchoService {
+  rpc Echo(Child) returns (Child);
+  rpc ServerStream(Child) returns (stream Child);
+  rpc ClientStream(stream Child) returns (Child);
+  rpc Bidi(stream Child) returns (stream Child);
+}

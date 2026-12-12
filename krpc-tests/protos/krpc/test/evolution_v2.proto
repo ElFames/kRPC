@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+// New version of the same schema (what the server sends): one field of each wire type added, plus
+// a new enum value.
+package krpc.test.v2;
+
+message Profile {
+  string name = 1;
+  int32 age = 2;
+  State state = 3;
+  string email = 4;
+  repeated int64 ids = 5;
+  Address address = 6;
+  map<string, string> attributes = 7;
+  fixed64 checksum = 8;
+  float score = 9;
+  sint32 delta = 10;
+
+  enum State {
+    STATE_UNSPECIFIED = 0;
+    ACTIVE = 1;
+    SUSPENDED = 2;
+  }
+}
+
+message Address {
+  string city = 1;
+}
