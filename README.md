@@ -308,3 +308,7 @@ Logging ← Auth ←
 
 Both `interceptUnary` (unary + client-streaming) and `interceptStream` (server-streaming + bidi-streaming) have default no-op implementations, so you only override what you need.
 ```
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
