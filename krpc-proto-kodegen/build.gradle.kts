@@ -17,8 +17,8 @@ group = "es.fames.kotlin"
 version = repoProperties.getProperty("krpcVersion")
 
 gradlePlugin {
-    website.set("https://github.com/ElFames/krpc-library")
-    vcsUrl.set("https://github.com/ElFames/krpc-library")
+    website.set("https://github.com/ElFames/kRPC")
+    vcsUrl.set("https://github.com/ElFames/kRPC")
 
     plugins {
         create("kodegen") {
@@ -42,7 +42,7 @@ publishing {
         pom {
             name.set("Krpc-Proto-Kodegen")
             description.set("Generate Kotlin Multiplatform protobuf messages (and optionally gRPC clients) from .proto files")
-            url.set("https://github.com/ElFames/krpc-library")
+            url.set("https://github.com/ElFames/kRPC")
         }
     }
 }

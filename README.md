@@ -61,8 +61,8 @@ All of them are versioned together (`krpcVersion` in `gradle.properties`).
 > publish them to your local Maven repository:
 
 ```bash
-git clone https://github.com/ElFames/krpc-library.git
-cd krpc-library
+git clone https://github.com/ElFames/kRPC.git
+cd kRPC
 ./gradlew publishToMavenLocal :krpc-proto-kodegen:publishToMavenLocal :krpc-ios-bridge:publishToMavenLocal
 ```
 
